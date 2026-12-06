@@ -4,55 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spring Cup Dota 2 — Головна</title>
+    <meta name="description" content="Spring Cup Dota 2: плей-оф сітка, команди, стрім і новини турніру.">
+    <meta name="theme-color" content="#080b11">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏆%3C/text%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
         tailwind.config = {
             darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        dota: {
-                            bg: '#080b11',
-                            card: '#0f141f',
-                            panel: '#161c2b',
-                            border: '#232d42',
-                            red: '#e53935',
-                            redGlow: '#ff4655',
-                            gold: '#f59e0b',
-                            goldGlow: '#fbbf24',
-                            cyan: '#06b6d4',
-                            purple: '#a855f7',
-                            text: '#e2e8f0'
-                        }
-                    },
-                    fontFamily: {
-                        rajdhani: ['Rajdhani', 'sans-serif'],
-                        cinzel: ['Cinzel', 'serif'],
-                        sans: ['Inter', 'sans-serif']
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'shine': 'shine 3s linear infinite'
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-8px)' }
-                        },
-                        shine: {
-                            '0%': { backgroundPosition: '200% center' },
-                            '100%': { backgroundPosition: '-200% center' }
-                        }
-                    }
-                }
-            }
+            theme: { extend: {
+                colors: { dota: { bg:'#080b11', card:'#0f141f', panel:'#161c2b', border:'#232d42',
+                    red:'#e53935', redGlow:'#ff4655', gold:'#f59e0b', goldGlow:'#fbbf24',
+                    cyan:'#06b6d4', purple:'#a855f7', text:'#e2e8f0' } },
+                fontFamily: { display:['Unbounded','Onest','sans-serif'], sans:['Onest','system-ui','sans-serif'], mono:['Onest','system-ui','sans-serif'] },
+                borderRadius: { '3xl':'16px', '2xl':'12px', 'xl':'8px' }
+            } }
         }
     </script>
     <style>
@@ -147,52 +119,57 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
+            :focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    
+        /* ---- Spring theme overrides ---- */
+        body { background: #080b11; color: #e2e8f0; font-feature-settings: 'tnum' 1; }
+        body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+            background: radial-gradient(60rem 28rem at 90% -8%, rgba(229,57,53,.15), transparent 60%),
+                        radial-gradient(40rem 24rem at -5% 105%, rgba(6,182,212,.07), transparent 60%); }
+        .font-display { font-weight:600 !important; letter-spacing:-.02em !important; text-transform:none !important; }
+        .dota-glass { background:#0f141f; backdrop-filter:none; -webkit-backdrop-filter:none; border:1px solid #232d42; box-shadow:none; }
+        .dota-card-hover { transition: border-color .2s; }
+        .dota-card-hover:hover { transform:none; border-color:#e53935; box-shadow:none; }
+        .dota-match-card { transition: border-color .2s; box-shadow:none; }
+        .dota-match-card:hover { transform:none; border-color:#ff4655; box-shadow:none; }
+        .glow-red, .glow-gold { text-shadow:none; }
+        .text-gradient-gold { background:none; -webkit-text-fill-color:currentColor; color:#f59e0b; }
+        .btn-primary-dota { background:#e53935; box-shadow:none; transition:background-color .2s; }
+        .btn-primary-dota:hover { background:#f87171; box-shadow:none; transform:none; }
+        .nav-link.active { background:rgba(229,57,53,.16); border-color:#e53935; color:#fff; box-shadow:none; }
+        ::-webkit-scrollbar-track { background:#080b11; }
+        ::-webkit-scrollbar-thumb { background:#232d42; border-color:#080b11; }
+        #heroMatch .dota-match-card { zoom:1.25; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased selection:bg-dota-red selection:text-white">
     <!-- HEADER NAVIGATION -->
     <header class="sticky top-0 z-40 bg-dota-bg/85 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_10px_30px_rgba(0,0,0,0.75)]">
-        <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-dota-red to-transparent opacity-80"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Logo -->
-                <a href="#" onclick="showTab('home')" class="flex items-center gap-3.5 group">
-                    <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-dota-red via-red-700 to-dota-gold p-[1.5px] shadow-lg shadow-dota-red/30 group-hover:scale-105 transition-transform duration-300">
-                        <div class="w-full h-full bg-dota-bg rounded-[14.5px] flex items-center justify-center relative overflow-hidden">
-                            <div class="absolute inset-0 bg-gradient-to-tr from-dota-red/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                            <i class="fa-solid fa-trophy text-dota-gold text-xl group-hover:text-dota-goldGlow transition-colors relative z-10"></i>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="font-rajdhani font-black text-xl sm:text-2xl tracking-wider text-white block leading-none uppercase">
-                            Spring Cup <span class="text-dota-red">DOTA 2</span>
-                        </span>
-                        <div class="flex items-center gap-2 mt-1.5">
-                            <span class="text-[10px] font-mono font-bold tracking-[0.2em] text-dota-gold uppercase">CHAMPIONSHIP 2027</span>
-                            <span class="inline-flex items-center gap-1 bg-red-950/90 border border-dota-red/60 text-dota-redGlow text-[9px] font-bold px-2 py-0.5 rounded-full">
-                                <span class="w-1.5 h-1.5 rounded-full bg-dota-redGlow animate-ping"></span>
-                                LIVE
-                            </span>
-                        </div>
-                    </div>
+                <a href="#home" onclick="showTab('home')" class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-dota-red flex items-center justify-center text-white"><i class="fa-solid fa-trophy"></i></span>
+                    <span class="font-display text-base sm:text-lg text-white leading-none">Spring Cup <span class="text-gray-400">Dota 2</span></span>
                 </a>
 
                 <!-- Nav Items -->
                 <nav class="hidden lg:flex items-center gap-1.5 bg-dota-card/70 p-1.5 rounded-2xl border border-white/[0.06]">
-                    <button id="nav-home" onclick="showTab('home')" class="nav-link active px-4 py-2.5 rounded-xl text-xs font-bold tracking-wide text-gray-300 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-house text-dota-gold"></i>Головна
+                    <button id="nav-home" onclick="showTab('home')" class="nav-link active px-4 py-2.5 rounded-xl text-xs font-bold  text-gray-300 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-house opacity-70"></i>Головна
                     </button>
-                    <button id="nav-bracket" onclick="showTab('bracket')" class="nav-link px-4 py-2.5 rounded-xl text-xs font-bold tracking-wide text-gray-300 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-sitemap text-dota-red"></i>Плей-офф
+                    <button id="nav-bracket" onclick="showTab('bracket')" class="nav-link px-4 py-2.5 rounded-xl text-xs font-bold  text-gray-300 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-sitemap opacity-70"></i>Плей-офф
                     </button>
-                    <button id="nav-teams" onclick="showTab('teams')" class="nav-link px-4 py-2.5 rounded-xl text-xs font-bold tracking-wide text-gray-300 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-users text-dota-red"></i>Команди
+                    <button id="nav-teams" onclick="showTab('teams')" class="nav-link px-4 py-2.5 rounded-xl text-xs font-bold  text-gray-300 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-users opacity-70"></i>Команди
                     </button>
-                    <button id="nav-stream" onclick="showTab('stream')" class="nav-link px-4 py-2.5 rounded-xl text-xs font-bold tracking-wide text-gray-300 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-tv text-purple-400"></i>Стрім
+                    <button id="nav-stream" onclick="showTab('stream')" class="nav-link px-4 py-2.5 rounded-xl text-xs font-bold  text-gray-300 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-tv opacity-70"></i>Стрім
                     </button>
-                    <button id="nav-news" onclick="showTab('news')" class="nav-link px-4 py-2.5 rounded-xl text-xs font-bold tracking-wide text-gray-300 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-newspaper text-dota-red"></i>Новини
+                    <button id="nav-news" onclick="showTab('news')" class="nav-link px-4 py-2.5 rounded-xl text-xs font-bold  text-gray-300 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-newspaper opacity-70"></i>Новини
                     </button>
                 </nav>
 
@@ -208,7 +185,7 @@
         <!-- Mobile Navigation Menu -->
         <div id="mobileNav" class="hidden lg:hidden bg-dota-card/95 backdrop-blur-xl border-b border-dota-border px-4 py-3 space-y-1.5">
             <button onclick="showTab('home')" class="flex items-center w-full text-left text-gray-200 hover:text-white hover:bg-dota-panel px-3 py-2.5 rounded-xl text-xs font-bold transition-colors"><i class="fa-solid fa-house w-5 text-dota-gold"></i>Головна</button>
-            <button onclick="showTab('bracket')" class="flex items-center w-full text-left text-gray-200 hover:text-white hover:bg-dota-panel px-3 py-2.5 rounded-xl text-xs font-bold transition-colors"><i class="fa-solid fa-sitemap w-5 text-dota-red"></i>Плей-оф Сітка</button>
+            <button onclick="showTab('bracket')" class="flex items-center w-full text-left text-gray-200 hover:text-white hover:bg-dota-panel px-3 py-2.5 rounded-xl text-xs font-bold transition-colors"><i class="fa-solid fa-sitemap w-5 text-dota-red"></i>Плей-оф сітка</button>
             <button onclick="showTab('teams')" class="flex items-center w-full text-left text-gray-200 hover:text-white hover:bg-dota-panel px-3 py-2.5 rounded-xl text-xs font-bold transition-colors"><i class="fa-solid fa-users w-5 text-dota-red"></i>Команди</button>
             <button onclick="showTab('stream')" class="flex items-center w-full text-left text-gray-200 hover:text-white hover:bg-dota-panel px-3 py-2.5 rounded-xl text-xs font-bold transition-colors"><i class="fa-solid fa-tv w-5 text-purple-400"></i>Стріми</button>
             <button onclick="showTab('news')" class="flex items-center w-full text-left text-gray-200 hover:text-white hover:bg-dota-panel px-3 py-2.5 rounded-xl text-xs font-bold transition-colors"><i class="fa-solid fa-newspaper w-5 text-dota-red"></i>Новини</button>
@@ -220,95 +197,49 @@
         <!-- VIEW 1: HOME (ГОЛОВНА) -->
         <div id="tab-home" class="tab-content">
             <!-- Hero Banner -->
-            <section class="relative overflow-hidden py-20 lg:py-28 border-b border-white/[0.08]">
-                <div class="absolute inset-0 hero-radial-mask pointer-events-none"></div>
-                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[620px] h-[260px] bg-dota-red/20 blur-[120px] rounded-full pointer-events-none"></div>
-                <div class="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-dota-red/50 to-transparent"></div>
-
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center space-y-7">
-                    <div class="inline-flex items-center gap-2.5 bg-dota-panel/90 backdrop-blur-md border border-dota-gold/40 px-5 py-2 rounded-full text-xs font-bold text-dota-gold shadow-[0_0_25px_rgba(245,158,11,0.18)]">
-                        <i class="fa-solid fa-fire text-dota-red animate-bounce"></i>
-                        <span class="tracking-widest uppercase">Всеукраїнський Кіберспортивний Кубок</span>
-                    </div>
-
-                    <div class="space-y-3">
-                        <h1 class="font-rajdhani font-black text-5xl sm:text-7xl lg:text-8xl text-white tracking-wider uppercase leading-[0.95]">
-                            Spring <span class="text-dota-red glow-red">DOTA 2</span> Cup
-                        </h1>
-                        <div class="flex items-center justify-center gap-3 text-xs sm:text-sm font-mono uppercase tracking-[0.3em] text-gray-400">
-                            <span class="w-8 h-[1px] bg-dota-red/60"></span>
-                            <span>Season 2027 · Play-off Stage</span>
-                            <span class="w-8 h-[1px] bg-dota-red/60"></span>
+            <section class="relative overflow-hidden border-b border-dota-border">
+                <svg aria-hidden="true" class="absolute inset-y-0 right-0 h-full w-auto opacity-[.1] pointer-events-none hidden md:block" viewBox="0 0 600 400" fill="none" stroke="#e53935" stroke-width="2"><path d="M0 40H120V100H0M0 160H120V100M120 70H300V190M0 240H120V300H0M0 360H120V300M120 330H300V190M300 190H460"/></svg>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-24 grid lg:grid-cols-[1.35fr_1fr] gap-12 items-end">
+                    <div class="space-y-7">
+                        <p class="text-sm font-semibold text-dota-goldGlow">Всеукраїнський кіберспортивний кубок</p>
+                        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.04] text-white">Spring Cup<br>Dota 2</h1>
+                        <p id="heroTagline" class="max-w-xl text-base text-gray-300 leading-relaxed">8 найсильніших команд зійдуться у битві за звання чемпіона!</p>
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <button onclick="showTab('bracket')" class="btn-primary-dota text-white font-display text-sm px-6 py-3.5 rounded-xl flex items-center gap-2.5"><i class="fa-solid fa-sitemap"></i> Плей-оф сітка</button>
+                            <button onclick="showTab('teams')" class="dota-glass hover:border-dota-gold text-white font-display text-sm px-6 py-3.5 rounded-xl transition-colors flex items-center gap-2.5"><i class="fa-solid fa-users text-dota-gold"></i> Команди</button>
                         </div>
                     </div>
-
-                    <p class="max-w-2xl text-sm sm:text-base text-gray-300 leading-relaxed">
-                        8 найсильніших команд зійдуться у грандіозній битві за звання чемпіона та призовий фонд у 6 000 гривень!
-                    </p>
-
-                    <div class="flex flex-wrap justify-center gap-4 pt-3">
-                        <button onclick="showTab('bracket')" class="btn-primary-dota text-white font-rajdhani font-extrabold text-base tracking-wider uppercase px-8 py-4 rounded-2xl transition-all flex items-center gap-2.5">
-                            <i class="fa-solid fa-sitemap"></i> Дивитись Плей-офф Сітку
-                        </button>
-                        <button onclick="showTab('teams')" class="dota-glass hover:bg-dota-panel/90 hover:border-dota-gold/50 text-white font-rajdhani font-extrabold text-base tracking-wider uppercase px-8 py-4 rounded-2xl transition-all flex items-center gap-2.5">
-                            <i class="fa-solid fa-users text-dota-gold"></i> Переглянути Команди
-                        </button>
+                    <div>
+                        <div id="heroMatchLabel" class="text-sm font-semibold text-gray-400 mb-3">Наступний матч</div>
+                        <div id="heroMatch"></div>
                     </div>
                 </div>
             </section>
 
             <!-- Quick Stats & Highlights -->
             <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="dota-glass dota-card-hover p-7 rounded-3xl relative overflow-hidden group">
-                        <div class="absolute -right-4 -bottom-4 text-7xl text-dota-gold/[0.06] group-hover:text-dota-gold/[0.12] transition-colors">
-                            <i class="fa-solid fa-sack-dollar"></i>
-                        </div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-[11px] text-gray-400 uppercase font-bold tracking-widest">Призовий фонд</span>
-                            <span class="w-9 h-9 rounded-xl bg-dota-gold/10 border border-dota-gold/30 flex items-center justify-center text-dota-gold">
-                                <i class="fa-solid fa-trophy text-sm"></i>
-                            </span>
-                        </div>
-                        <div id="homePrizePool" class="text-4xl font-rajdhani font-black text-gradient-gold tracking-wide">6,000 ₴</div>
-                    </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-dota-border border border-dota-border rounded-2xl bg-dota-card">
+                    <div class="p-6"><div class="text-sm text-gray-400">Призовий фонд</div><div id="homePrizePool" class="font-display text-3xl text-dota-goldGlow mt-1.5">6,000 ₴</div></div>
+                    <div class="p-6"><div class="text-sm text-gray-400">Команд-учасниць</div><div id="homeTeamsCount" class="font-display text-3xl text-white mt-1.5">8</div></div>
+                    <div class="p-6"><div class="text-sm text-gray-400">Формат турніру</div><div class="font-display text-3xl text-white mt-1.5">Double elim</div></div>
+                </div>
 
-                    <div class="dota-glass dota-card-hover p-7 rounded-3xl relative overflow-hidden group">
-                        <div class="absolute -right-4 -bottom-4 text-7xl text-dota-red/[0.06] group-hover:text-dota-red/[0.12] transition-colors">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-[11px] text-gray-400 uppercase font-bold tracking-widest">Команд-учасниць</span>
-                            <span class="w-9 h-9 rounded-xl bg-dota-red/10 border border-dota-red/30 flex items-center justify-center text-dota-red">
-                                <i class="fa-solid fa-users text-sm"></i>
-                            </span>
-                        </div>
-                        <div id="homeTeamsCount" class="text-4xl font-rajdhani font-black text-white">8</div>
+                <!-- Live & Upcoming Matches -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3 border-b border-white/[0.08] pb-4">
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-white  ">Далі в розкладі</h2>
                     </div>
-
-                    <div class="dota-glass dota-card-hover p-7 rounded-3xl relative overflow-hidden group">
-                        <div class="absolute -right-4 -bottom-4 text-7xl text-dota-red/[0.06] group-hover:text-dota-red/[0.12] transition-colors">
-                            <i class="fa-solid fa-diagram-project"></i>
-                        </div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-[11px] text-gray-400 uppercase font-bold tracking-widest">Формат турніру</span>
-                            <span class="w-9 h-9 rounded-xl bg-dota-red/10 border border-dota-red/30 flex items-center justify-center text-dota-red">
-                                <i class="fa-solid fa-sitemap text-sm"></i>
-                            </span>
-                        </div>
-                        <div class="text-4xl font-rajdhani font-black text-dota-red tracking-wide">Double Elim</div>
-                    </div>
+                    <div id="homeMatchesContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
                 </div>
 
                 <!-- Latest News Preview -->
                 <div class="space-y-6">
                     <div class="flex items-center justify-between border-b border-white/[0.08] pb-4">
                         <div class="flex items-center gap-3">
-                            <span class="w-1.5 h-7 rounded-full bg-gradient-to-b from-dota-red to-dota-gold"></span>
-                            <h2 class="font-rajdhani font-black text-2xl sm:text-3xl text-white uppercase tracking-wider">ОСТАННІ НОВИНИ ТУРНІРУ</h2>
+                            <h2 class="font-display font-black text-2xl sm:text-3xl text-white  ">Останні новини турніру</h2>
                         </div>
                         <button onclick="showTab('news')" class="inline-flex items-center gap-1.5 text-xs font-bold text-dota-gold hover:text-dota-goldGlow bg-dota-panel/80 border border-dota-gold/30 px-3.5 py-2 rounded-xl transition-all">
-                            Всі новини <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            Всі новини <i class="fa-solid fa-arrow-right text-xs"></i>
                         </button>
                     </div>
                     <div id="homeNewsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
@@ -322,16 +253,13 @@
                 <div class="absolute right-0 top-0 w-96 h-96 bg-dota-red/10 blur-[100px] pointer-events-none"></div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
                     <div>
-                        <span class="inline-flex items-center gap-2 text-xs font-bold text-dota-red uppercase tracking-[0.22em] mb-2">
-                            <i class="fa-solid fa-bolt"></i> Кіберспортивна Ліга 2027
-                        </span>
-                        <h1 class="font-rajdhani font-black text-3xl sm:text-5xl text-white tracking-wide">ПЛЕЙ-ОФ СІТКА <span class="text-dota-gold">(DOUBLE ELIMINATION)</span></h1>
+                        <h1 class="font-display font-black text-3xl sm:text-5xl text-white ">Плей-оф сітка</h1>
                         <p class="text-xs sm:text-sm text-gray-400 mt-1.5">Натисніть на будь-яку картку матчу для перегляду деталей поєдинку.</p>
                     </div>
-                    <div class="flex items-center gap-3 text-[11px] font-mono bg-dota-bg/90 border border-dota-border px-4 py-2.5 rounded-2xl">
+                    <div class="flex items-center gap-3 text-xs font-mono bg-dota-bg/90 border border-dota-border px-4 py-2.5 rounded-2xl">
                         <span class="flex items-center gap-1.5 text-gray-300"><span class="w-2.5 h-2.5 rounded-sm bg-dota-red"></span> Upper Bracket</span>
                         <span class="text-gray-600">|</span>
-                        <span class="flex items-center gap-1.5 text-gray-300"><span class="w-2.5 h-2.5 rounded-sm bg-dota-gold"></span> Grand Final</span>
+                        <span class="flex items-center gap-1.5 text-gray-300"><span class="w-2.5 h-2.5 rounded-sm bg-dota-gold"></span> Grand Final</span><span class="text-gray-600">|</span><span class="flex items-center gap-1.5 text-gray-300"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500"></span> Lower Bracket</span>
                     </div>
                 </div>
             </section>
@@ -341,11 +269,9 @@
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <div class="w-2 h-8 bg-gradient-to-b from-dota-redGlow to-red-900 rounded-full shadow-[0_0_12px_rgba(229,57,53,0.7)]"></div>
                             <div>
-                                <h2 class="font-rajdhani text-2xl sm:text-3xl font-black text-white uppercase tracking-wide leading-none">ВЕРХНЯ СІТКА</h2>
-                                <span class="text-[10px] font-mono text-gray-400 tracking-widest uppercase">UPPER BRACKET</span>
-                            </div>
+                                <h2 class="font-display text-2xl sm:text-3xl font-black text-white   leading-none">Верхня сітка</h2>
+                                </div>
                         </div>
                     </div>
                     <div class="dota-glass rounded-3xl p-6 sm:p-8 overflow-x-auto relative">
@@ -356,11 +282,9 @@
                 <!-- Lower Bracket -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-2 h-8 bg-gradient-to-b from-dota-red to-purple-700 rounded-full shadow-[0_0_12px_rgba(229,57,53,0.5)]"></div>
                         <div>
-                            <h2 class="font-rajdhani text-2xl sm:text-3xl font-black text-white uppercase tracking-wide leading-none">НИЖНЯ СІТКА</h2>
-                            <span class="text-[10px] font-mono text-gray-400 tracking-widest uppercase">LOWER BRACKET</span>
-                        </div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-black text-white   leading-none">Нижня сітка</h2>
+                            </div>
                     </div>
                     <div class="dota-glass rounded-3xl p-6 sm:p-8 overflow-x-auto relative">
                         <div id="lowerBracketRender" class="min-w-[1140px] grid grid-cols-4 gap-7 items-center"></div>
@@ -370,11 +294,9 @@
                 <!-- Grand Final -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-2 h-8 bg-gradient-to-b from-dota-goldGlow to-amber-700 rounded-full shadow-[0_0_14px_rgba(245,158,11,0.8)]"></div>
                         <div>
-                            <h2 class="font-rajdhani text-2xl sm:text-3xl font-black text-white uppercase tracking-wide leading-none">🏆 ГРАНД-ФІНАЛ (BO5)</h2>
-                            <span class="text-[10px] font-mono text-dota-gold tracking-widest uppercase">CHAMPIONSHIP DECIDER</span>
-                        </div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-black text-white   leading-none">Гранд-фінал (BO5)</h2>
+                            </div>
                     </div>
                     <div id="grandFinalRender" class="dota-glass rounded-3xl p-6 sm:p-8 border border-dota-gold/50 bg-gradient-to-r from-dota-panel via-[#131826] to-dota-panel shadow-[0_0_45px_rgba(245,158,11,0.12)]"></div>
                 </div>
@@ -386,12 +308,11 @@
             <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
                     <div>
-                        <div class="text-xs font-bold text-dota-red uppercase tracking-[0.22em] mb-1">Учасники турніру</div>
-                        <h1 class="font-rajdhani text-4xl sm:text-5xl font-black text-white tracking-wide">КОМАНДИ</h1>
+                        <h1 class="font-display text-4xl sm:text-5xl font-black text-white ">Команди</h1>
                     </div>
                     <div class="relative w-full sm:w-72">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
-                        <input type="text" id="teamSearchInput" onkeyup="renderTeamsView()" placeholder="Пошук команди, тегу або гравця..." class="w-full bg-dota-panel/90 border border-dota-border rounded-xl pl-9 pr-4 py-3 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-dota-red focus:ring-2 focus:ring-dota-red/20 transition-all">
+                        <input type="text" id="teamSearchInput" oninput="renderTeamsView()" placeholder="Пошук команди, тегу або гравця..." class="w-full bg-dota-panel/90 border border-dota-border rounded-xl pl-9 pr-4 py-3 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-dota-red focus:ring-2 focus:ring-dota-red/20 transition-all">
                     </div>
                 </div>
                 <div id="teamsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -409,9 +330,9 @@
                                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-red-500"></span>
                             </span>
-                            <h2 class="font-rajdhani font-black text-white text-2xl uppercase tracking-wide">ОФІЦІЙНА ТРАНСЛЯЦІЯ</h2>
+                            <h2 class="font-display font-black text-white text-2xl  ">Офіційна трансляція</h2>
                         </div>
-                        <span class="text-[11px] font-mono text-purple-300 bg-purple-950/50 border border-purple-500/30 px-3 py-1 rounded-full">
+                        <span class="text-xs font-mono text-purple-300 bg-purple-950/50 border border-purple-500/30 px-3 py-1 rounded-full">
                             <i class="fa-brands fa-twitch mr-1"></i> Twitch Live Player
                         </span>
                     </div>
@@ -424,8 +345,7 @@
         <div id="tab-news" class="tab-content hidden">
             <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
                 <div class="border-b border-white/[0.08] pb-6">
-                    <div class="text-xs font-bold text-dota-red uppercase tracking-[0.22em] mb-1">Анонси та звіти</div>
-                    <h1 class="font-rajdhani text-4xl sm:text-5xl font-black text-white tracking-wide">НОВИНИ ТУРНІРУ</h1>
+                    <h1 class="font-display text-4xl sm:text-5xl font-black text-white ">Новини турніру</h1>
                 </div>
                 <div id="newsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </section>
@@ -440,18 +360,18 @@
                     <i class="fa-solid fa-trophy text-xs"></i>
                 </div>
                 <div>
-                    <span class="font-rajdhani font-bold text-white text-sm tracking-wider block">SPRING CUP DOTA 2</span>
-                    <p class="text-[11px] text-gray-500">© 2027 Всі права захищено.</p>
+                    <span class="font-display font-bold text-white text-sm  block">Spring Cup Dota 2</span>
+                    <p class="text-xs text-gray-500">© 2027 Всі права захищено.</p>
                 </div>
             </div>
-            <div class="text-[11px] font-mono text-gray-500">
-                DOTA 2 CHAMPIONSHIP · DOUBLE ELIMINATION
+            <div class="text-xs font-mono text-gray-500">
+                Double elimination
             </div>
         </div>
     </footer>
 
     <!-- MODAL MATCH DETAILS -->
-    <div id="matchModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="matchModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeMatchModal()" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
         <div class="dota-glass max-w-2xl w-full rounded-3xl p-6 sm:p-8 border border-dota-red/40 relative space-y-6 max-h-[90vh] overflow-y-auto shadow-[0_25px_60px_rgba(0,0,0,0.9)]">
             <button onclick="closeMatchModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-dota-panel border border-dota-border text-gray-400 hover:text-white hover:border-dota-red flex items-center justify-center transition-all">
                 <i class="fa-solid fa-xmark"></i>
@@ -503,10 +423,38 @@
             streamUrl: "dota2ti"
         };
 
-        window.onload = function() {
+        window.onload = async function() {
             loadFromLocalStorage();
+            await tryRemoteData();
+            sanitizeState();
             renderAllViews();
+            showTab((location.hash || '#home').slice(1), false);
         };
+        window.addEventListener('hashchange', () => showTab((location.hash || '#home').slice(1), false));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMatchModal(); });
+        window.addEventListener('storage', e => { if (e.key === 'dota2_master_app_state') { loadFromLocalStorage(); sanitizeState(); renderAllViews(); } });
+        document.addEventListener('error', e => { const i = e.target; if (i.tagName === 'IMG' && !i.dataset.f) { i.dataset.f = 1; i.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23161c2b'/%3E%3C/svg%3E"; } }, true);
+
+        // Публічні дані: якщо поруч лежить data.json (експорт з адмінки) — беремо новішу версію
+        async function tryRemoteData() {
+            try {
+                const r = await fetch('data.json', { cache: 'no-store' });
+                if (!r.ok) return;
+                const d = await r.json();
+                if ((d.updatedAt || 0) > (state.updatedAt || 0) && Array.isArray(d.teams) && Array.isArray(d.matches)) {
+                    state = d;
+                    if (!Array.isArray(state.news)) state.news = [];
+                }
+            } catch (e) {}
+        }
+
+        // Захист від XSS: екрануємо всі текстові поля з даних один раз при завантаженні
+        function sanitizeState() {
+            const e = escapeHTML;
+            state.teams = state.teams.map(t => ({ ...t, name: e(t.name), tag: e(t.tag), mmr: e(t.mmr), captain: e(t.captain), logo: e(safeImageUrl(t.logo)), roster: (t.roster || []).map(e) }));
+            state.matches = state.matches.map(m => ({ ...m, id: String(m.id).replace(/[^\w]/g, ''), round: e(m.round), date: e(m.date), format: e(m.format) }));
+            state.streamUrl = String(state.streamUrl || 'dota2ti').replace(/[^\w]/g, '') || 'dota2ti';
+        }
 
         function loadFromLocalStorage() {
             const saved = localStorage.getItem('dota2_master_app_state');
@@ -533,7 +481,8 @@
             localStorage.setItem('dota2_master_app_state', JSON.stringify(state));
         }
 
-        function showTab(tabId) {
+        function showTab(tabId, push = true) {
+            if (!document.getElementById(`tab-${tabId}`)) tabId = 'home';
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
             
@@ -543,7 +492,9 @@
             const btn = document.getElementById(`nav-${tabId}`);
             if (btn) btn.classList.add('active');
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (push) { history.replaceState(null, '', '#' + tabId); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+            document.querySelectorAll('.nav-link').forEach(el => el.removeAttribute('aria-current'));
+            btn?.setAttribute('aria-current', 'page');
             document.getElementById('mobileNav')?.classList.add('hidden');
         }
 
@@ -569,23 +520,35 @@
             return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         }
 
+        function renderHeroMatch() {
+            const live = state.matches.filter(m => m.status === 'live');
+            const next = state.matches.filter(m => m.status !== 'live' && m.status !== 'finished' && m.team1Id && m.team2Id);
+            const m = live[0] || next[0];
+            document.getElementById('heroMatchLabel').innerText = live.length ? 'Зараз у ефірі' : 'Наступний матч';
+            document.getElementById('heroMatch').innerHTML = m ? createBracketCardHTML(m) : '<div class="dota-glass rounded-2xl p-6 text-sm text-gray-400">Матчі з’являться, щойно команди потраплять до сітки.</div>';
+        }
+
         function renderHomeView() {
+            renderHeroMatch();
             document.getElementById('homePrizePool').innerText = state.prizePool;
             document.getElementById('homeTeamsCount').innerText = state.teams.length;
             
+            document.getElementById('heroTagline').innerText = `${state.teams.length} найсильніших команд зійдуться у битві за звання чемпіона та призовий фонд ${state.prizePool}!`;
+            const upcoming = [...state.matches.filter(m => m.status === 'live'), ...state.matches.filter(m => m.status !== 'live' && m.status !== 'finished' && m.team1Id && m.team2Id)].slice(1, 5);
+            document.getElementById('homeMatchesContainer').innerHTML = upcoming.length ? upcoming.map(m => createBracketCardHTML(m)).join('') : '<div class="col-span-full text-center text-sm text-gray-500 py-8 dota-glass rounded-3xl">Інших матчів у розкладі поки немає.</div>';
             const container = document.getElementById('homeNewsContainer');
             container.innerHTML = state.news.slice(0, 3).map(n => `
                 <article class="dota-glass dota-card-hover rounded-3xl overflow-hidden flex flex-col group">
                     <div class="relative h-48 overflow-hidden bg-black">
-                        <img src="${safeImageUrl(n.img)}" alt="${escapeHTML(n.title)}" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img loading="lazy" src="${safeImageUrl(n.img)}" alt="${escapeHTML(n.title)}" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f18] via-transparent to-transparent"></div>
-                        <span class="absolute bottom-3 left-4 text-[10px] text-dota-gold font-mono bg-dota-bg/90 border border-dota-gold/30 px-2.5 py-1 rounded-lg backdrop-blur-md">
+                        <span class="absolute bottom-3 left-4 text-xs text-dota-gold font-mono bg-dota-bg/90 border border-dota-gold/30 px-2.5 py-1 rounded-lg backdrop-blur-md">
                             <i class="fa-regular fa-calendar mr-1"></i>${escapeHTML(n.date || '')}
                         </span>
                     </div>
                     <div class="p-6 space-y-2.5 flex-grow flex flex-col justify-between">
                         <div>
-                            <h3 class="font-rajdhani font-extrabold text-white text-xl leading-snug group-hover:text-dota-redGlow transition-colors">${escapeHTML(n.title)}</h3>
+                            <h3 class="font-display font-extrabold text-white text-xl leading-snug group-hover:text-dota-redGlow transition-colors">${escapeHTML(n.title)}</h3>
                             <p class="text-xs text-gray-400 mt-2 leading-relaxed line-clamp-3">${escapeHTML(n.desc)}</p>
                         </div>
                     </div>
@@ -600,15 +563,15 @@
 
             document.getElementById('upperBracketRender').innerHTML = `
                 <div class="space-y-5">
-                    <div class="text-xs font-rajdhani font-extrabold tracking-widest text-dota-red uppercase text-center bg-dota-bg/80 border border-dota-border py-2 rounded-xl">1/4 Фіналу</div>
+                    <div class="text-xs font-display font-extrabold  text-dota-red  text-center bg-dota-bg/80 border border-dota-border py-2 rounded-xl">1/4 Фіналу</div>
                     ${ub1.map(m => createBracketCardHTML(m)).join('')}
                 </div>
                 <div class="space-y-16">
-                    <div class="text-xs font-rajdhani font-extrabold tracking-widest text-dota-gold uppercase text-center bg-dota-bg/80 border border-dota-border py-2 rounded-xl">1/2 Фіналу</div>
+                    <div class="text-xs font-display font-extrabold  text-dota-gold  text-center bg-dota-bg/80 border border-dota-border py-2 rounded-xl">1/2 Фіналу</div>
                     ${ub2.map(m => createBracketCardHTML(m)).join('')}
                 </div>
                 <div class="space-y-6">
-                    <div class="text-xs font-rajdhani font-extrabold tracking-widest text-dota-gold uppercase text-center bg-dota-gold/10 border border-dota-gold/50 py-2 rounded-xl">👑 Фінал Верхньої Сітки</div>
+                    <div class="text-xs font-display font-extrabold  text-dota-gold  text-center bg-dota-gold/10 border border-dota-gold/50 py-2 rounded-xl">Фінал Верхньої Сітки</div>
                     ${ub3.map(m => createBracketCardHTML(m, 'gold')).join('')}
                 </div>
             `;
@@ -620,19 +583,19 @@
 
             document.getElementById('lowerBracketRender').innerHTML = `
                 <div class="space-y-6">
-                    <div class="text-xs font-rajdhani font-extrabold tracking-widest text-dota-red uppercase text-center bg-dota-bg/80 border border-dota-border py-2 rounded-xl">Раунд 1 (BO1)</div>
+                    <div class="text-xs font-display font-extrabold  text-dota-red  text-center bg-dota-bg/80 border border-dota-border py-2 rounded-xl">Раунд 1 (BO1)</div>
                     ${lb1.map(m => createBracketCardHTML(m, 'cyan')).join('')}
                 </div>
                 <div class="space-y-8">
-                    <div class="text-xs font-rajdhani font-extrabold tracking-widest text-dota-red uppercase text-center bg-dota-bg/80 border border-dota-border py-2 rounded-xl">Раунд 2 (BO3)</div>
+                    <div class="text-xs font-display font-extrabold  text-dota-red  text-center bg-dota-bg/80 border border-dota-border py-2 rounded-xl">Раунд 2 (BO3)</div>
                     ${lb2.map(m => createBracketCardHTML(m, 'cyan')).join('')}
                 </div>
                 <div class="space-y-6">
-                    <div class="text-xs font-rajdhani font-extrabold tracking-widest text-purple-400 uppercase text-center bg-dota-bg/80 border border-dota-border py-2 rounded-xl">Півфінал LB</div>
+                    <div class="text-xs font-display font-extrabold  text-purple-400  text-center bg-dota-bg/80 border border-dota-border py-2 rounded-xl">Півфінал LB</div>
                     ${lb3.map(m => createBracketCardHTML(m, 'cyan')).join('')}
                 </div>
                 <div class="space-y-6">
-                    <div class="text-xs font-rajdhani font-extrabold tracking-widest text-dota-gold uppercase text-center bg-dota-gold/10 border border-dota-gold/40 py-2 rounded-xl">🔥 Фінал Нижньої Сітки</div>
+                    <div class="text-xs font-display font-extrabold  text-dota-gold  text-center bg-dota-gold/10 border border-dota-gold/40 py-2 rounded-xl">Фінал Нижньої Сітки</div>
                     ${lb4.map(m => createBracketCardHTML(m, 'gold')).join('')}
                 </div>
             `;
@@ -646,8 +609,7 @@
                 <div class="space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
                         <div>
-                            <span class="text-[10px] text-dota-red font-bold uppercase tracking-[.25em] block">ФІНАЛЬНИЙ ЕТАП</span>
-                            <h3 class="font-rajdhani font-black text-2xl sm:text-4xl text-white tracking-wide">ГРАНД-ФІНАЛ</h3>
+                            <h3 class="font-display font-black text-2xl sm:text-4xl text-white ">Гранд-фінал</h3>
                         </div>
                         <span class="text-xs font-mono font-bold text-dota-gold bg-dota-bg/90 border border-dota-gold/40 px-4 py-2 rounded-xl self-start sm:self-auto">
                             <i class="fa-regular fa-clock mr-1.5"></i>BO5 · ${gf.date}
@@ -657,8 +619,8 @@
                         <div class="flex items-center justify-center sm:justify-start gap-3.5">
                             ${t1.logo ? `<img src="${safeImageUrl(t1.logo)}" class="w-12 h-12 object-cover rounded-xl border border-dota-border bg-black shadow-md">` : `<div class="w-12 h-12 rounded-xl bg-dota-panel border border-dota-border flex items-center justify-center text-xs font-bold text-gray-500">TBA</div>`}
                             <div>
-                                <span class="text-[10px] font-mono text-gray-500 uppercase block">Upper Finalist</span>
-                                <strong class="font-rajdhani text-lg text-white">${t1.name}</strong>
+                                <span class="text-xs font-mono text-gray-500  block">Верхня сітка</span>
+                                <strong class="font-display text-lg text-white">${t1.name}</strong>
                             </div>
                         </div>
                         <div class="flex items-center justify-center gap-3">
@@ -668,13 +630,13 @@
                         </div>
                         <div class="flex items-center justify-center sm:justify-end gap-3.5 text-right">
                             <div>
-                                <span class="text-[10px] font-mono text-gray-500 uppercase block">Lower Finalist</span>
-                                <strong class="font-rajdhani text-lg text-white">${t2.name}</strong>
+                                <span class="text-xs font-mono text-gray-500  block">Нижня сітка</span>
+                                <strong class="font-display text-lg text-white">${t2.name}</strong>
                             </div>
                             ${t2.logo ? `<img src="${safeImageUrl(t2.logo)}" class="w-12 h-12 object-cover rounded-xl border border-dota-border bg-black shadow-md">` : `<div class="w-12 h-12 rounded-xl bg-dota-panel border border-dota-border flex items-center justify-center text-xs font-bold text-gray-500">TBA</div>`}
                         </div>
                     </div>
-                    ${gfWinner ? `<div class="bg-dota-gold/10 border border-dota-gold/40 rounded-xl py-3 px-4 text-center text-sm text-dota-gold font-rajdhani font-black tracking-wider uppercase"><i class="fa-solid fa-crown mr-2"></i> Чемпіон турніру: ${gfWinner.name}</div>` : ''}
+                    ${gfWinner ? `<div class="bg-dota-gold/10 border border-dota-gold/40 rounded-xl py-3 px-4 text-center text-sm text-dota-gold font-display font-black  "><i class="fa-solid fa-crown mr-2"></i> Чемпіон турніру: ${gfWinner.name}</div>` : ''}
                 </div>
             `;
         }
@@ -692,22 +654,22 @@
             if (isLive) borderStyle = 'border-dota-red shadow-[0_0_20px_rgba(229,57,53,0.35)]';
 
             return `
-                <div onclick="openMatchModal('${m.id}')" class="dota-match-card bg-[#0b0f18]/95 border ${borderStyle} rounded-2xl p-3.5 cursor-pointer relative space-y-2.5">
-                    ${isLive ? '<span class="absolute -top-2.5 -right-2 bg-dota-red text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full shadow-lg animate-pulse">LIVE</span>' : ''}
-                    <div class="flex justify-between items-center text-[10px] text-gray-400 font-mono border-b border-white/[0.06] pb-1.5">
-                        <span class="truncate">${m.round}</span>
+                <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMatchModal('${m.id}')}" onclick="openMatchModal('${m.id}')" class="dota-match-card bg-[#0b0f18]/95 border ${borderStyle} rounded-2xl p-3.5 cursor-pointer relative space-y-2.5">
+                    ${isLive ? '<span class="absolute -top-2.5 -right-2 bg-dota-red text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-lg animate-pulse">LIVE</span>' : ''}
+                    <div class="flex justify-between items-center text-xs text-gray-400 font-mono border-b border-white/[0.06] pb-1.5">
+                        <span class="truncate">${m.round} · ${m.date}</span>
                         <span class="text-dota-gold font-bold bg-dota-gold/10 px-1.5 py-0.5 rounded">${m.format}</span>
                     </div>
                     <div class="flex justify-between items-center py-1 px-1.5 rounded-lg ${t1Win ? 'bg-dota-gold/10' : ''}">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            ${t1.logo ? `<img src="${safeImageUrl(t1.logo)}" class="w-6 h-6 object-cover rounded-md bg-black border border-white/10 shrink-0">` : `<div class="w-6 h-6 rounded-md bg-dota-panel flex items-center justify-center text-[9px] text-gray-500 font-bold shrink-0">?</div>`}
+                            ${t1.logo ? `<img src="${safeImageUrl(t1.logo)}" class="w-6 h-6 object-cover rounded-md bg-black border border-white/10 shrink-0">` : `<div class="w-6 h-6 rounded-md bg-dota-panel flex items-center justify-center text-[11px] text-gray-500 font-bold shrink-0">?</div>`}
                             <span class="text-xs font-bold truncate ${t1Win ? 'text-dota-gold' : 'text-white'}">${t1.name}</span>
                         </div>
                         <span class="font-mono font-black text-xs px-2 py-0.5 rounded ${m.score1 > m.score2 ? 'bg-dota-gold/20 text-dota-gold' : 'text-gray-400'}">${m.score1}</span>
                     </div>
                     <div class="flex justify-between items-center py-1 px-1.5 rounded-lg border-t border-white/[0.04] ${t2Win ? 'bg-dota-gold/10' : ''}">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            ${t2.logo ? `<img src="${safeImageUrl(t2.logo)}" class="w-6 h-6 object-cover rounded-md bg-black border border-white/10 shrink-0">` : `<div class="w-6 h-6 rounded-md bg-dota-panel flex items-center justify-center text-[9px] text-gray-500 font-bold shrink-0">?</div>`}
+                            ${t2.logo ? `<img src="${safeImageUrl(t2.logo)}" class="w-6 h-6 object-cover rounded-md bg-black border border-white/10 shrink-0">` : `<div class="w-6 h-6 rounded-md bg-dota-panel flex items-center justify-center text-[11px] text-gray-500 font-bold shrink-0">?</div>`}
                             <span class="text-xs font-bold truncate ${t2Win ? 'text-dota-gold' : 'text-white'}">${t2.name}</span>
                         </div>
                         <span class="font-mono font-black text-xs px-2 py-0.5 rounded ${m.score2 > m.score1 ? 'bg-dota-gold/20 text-dota-gold' : 'text-gray-400'}">${m.score2}</span>
@@ -727,6 +689,7 @@
                 t.roster.some(r => r.toLowerCase().includes(q))
             );
 
+            if (!filtered.length) { container.innerHTML = '<p class="col-span-full text-center text-gray-500 text-sm py-12">Нічого не знайдено.</p>'; return; }
             container.innerHTML = filtered.map(t => `
                 <div class="dota-glass dota-card-hover rounded-3xl p-6 space-y-5 relative overflow-hidden group">
                     <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-dota-red/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
@@ -734,23 +697,23 @@
                         <div class="flex items-center gap-3.5 min-w-0">
                             <img src="${safeImageUrl(t.logo)}" class="w-12 h-12 object-cover rounded-2xl border border-white/15 bg-black shadow-lg shrink-0">
                             <div class="min-w-0">
-                                <h3 class="font-rajdhani font-extrabold text-white text-xl truncate group-hover:text-dota-redGlow transition-colors">${t.name}</h3>
+                                <h3 class="font-display font-extrabold text-white text-xl truncate group-hover:text-dota-redGlow transition-colors">${t.name}</h3>
                                 <span class="text-xs text-dota-gold font-mono font-bold">[${t.tag}]</span>
                             </div>
                         </div>
-                        <span class="text-[10px] bg-dota-red/15 px-3 py-1.5 rounded-xl border border-dota-red/40 text-dota-redGlow font-mono font-bold shrink-0">${t.mmr}</span>
+                        <span class="text-xs bg-dota-red/15 px-3 py-1.5 rounded-xl border border-dota-red/40 text-dota-redGlow font-mono font-bold shrink-0">${t.mmr}</span>
                     </div>
                     <div class="flex items-center justify-between text-xs bg-dota-bg/80 px-3.5 py-2.5 rounded-xl border border-white/[0.05]">
                         <span class="text-gray-400"><i class="fa-solid fa-crown text-dota-gold mr-1.5"></i>Капітан</span>
                         <strong class="text-white font-semibold">${t.captain}</strong>
                     </div>
                     <div class="space-y-2 pt-1">
-                        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.18em]">Ростер гравців:</div>
+                        <div class="text-xs font-bold text-gray-500  ">Склад</div>
                         <div class="space-y-1.5">
                             ${t.roster.map((p, idx) => `
                                 <div class="flex items-center justify-between text-xs bg-[#090d15] hover:bg-dota-panel/80 px-3.5 py-2 rounded-xl border border-white/[0.05] transition-colors">
                                     <span class="text-gray-100 font-medium">${p}</span>
-                                    <span class="text-dota-gold bg-dota-gold/10 border border-dota-gold/25 px-2 py-0.5 rounded-md font-mono text-[10px] font-bold">Pos ${idx+1}</span>
+                                    <span class="text-dota-gold bg-dota-gold/10 border border-dota-gold/25 px-2 py-0.5 rounded-md font-mono text-xs font-bold">Pos ${idx+1}</span>
                                 </div>
                             `).join('')}
                         </div>
@@ -772,15 +735,15 @@
             container.innerHTML = state.news.map(n => `
                 <article class="dota-glass dota-card-hover rounded-3xl overflow-hidden flex flex-col group">
                     <div class="relative h-52 overflow-hidden bg-black">
-                        <img src="${safeImageUrl(n.img)}" alt="${escapeHTML(n.title)}" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img loading="lazy" src="${safeImageUrl(n.img)}" alt="${escapeHTML(n.title)}" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f18] via-transparent to-transparent"></div>
-                        <span class="absolute bottom-3 left-4 text-[11px] text-dota-gold font-mono bg-dota-bg/90 border border-dota-gold/30 px-3 py-1 rounded-lg backdrop-blur-md">
+                        <span class="absolute bottom-3 left-4 text-xs text-dota-gold font-mono bg-dota-bg/90 border border-dota-gold/30 px-3 py-1 rounded-lg backdrop-blur-md">
                             <i class="fa-regular fa-calendar mr-1.5"></i>${escapeHTML(n.date || '')}
                         </span>
                     </div>
                     <div class="p-6 space-y-3 flex-grow flex flex-col justify-between">
                         <div>
-                            <h3 class="font-rajdhani font-extrabold text-white text-2xl leading-tight group-hover:text-dota-redGlow transition-colors">${escapeHTML(n.title)}</h3>
+                            <h3 class="font-display font-extrabold text-white text-2xl leading-tight group-hover:text-dota-redGlow transition-colors">${escapeHTML(n.title)}</h3>
                             <p class="text-xs text-gray-300 mt-3 leading-relaxed">${escapeHTML(n.desc)}</p>
                         </div>
                     </div>
@@ -796,20 +759,20 @@
 
             document.getElementById('matchModalContent').innerHTML = `
                 <div class="text-center space-y-5">
-                    <div class="inline-flex items-center gap-2 bg-dota-red/15 border border-dota-red/50 text-dota-redGlow text-[11px] font-bold px-4 py-1.5 rounded-full uppercase font-mono">
+                    <div class="inline-flex items-center gap-2 bg-dota-red/15 border border-dota-red/50 text-dota-redGlow text-xs font-bold px-4 py-1.5 rounded-full  font-mono">
                         ${m.round} • ${m.format}
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-4 bg-dota-bg/85 p-6 rounded-2xl border border-white/[0.08]">
                         <div class="flex flex-col items-center gap-2">
                             ${t1.logo ? `<img src="${safeImageUrl(t1.logo)}" class="w-14 h-14 object-cover rounded-2xl border border-dota-border bg-black">` : `<div class="w-14 h-14 rounded-2xl bg-dota-panel border border-dota-border flex items-center justify-center text-sm font-bold text-gray-500">TBA</div>`}
-                            <span class="font-rajdhani font-black text-xl text-white">${t1.name}</span>
+                            <span class="font-display font-black text-xl text-white">${t1.name}</span>
                         </div>
                         <div class="font-mono text-4xl font-black text-dota-gold glow-gold">
                             ${m.score1} : ${m.score2}
                         </div>
                         <div class="flex flex-col items-center gap-2">
                             ${t2.logo ? `<img src="${safeImageUrl(t2.logo)}" class="w-14 h-14 object-cover rounded-2xl border border-dota-border bg-black">` : `<div class="w-14 h-14 rounded-2xl bg-dota-panel border border-dota-border flex items-center justify-center text-sm font-bold text-gray-500">TBA</div>`}
-                            <span class="font-rajdhani font-black text-xl text-white">${t2.name}</span>
+                            <span class="font-display font-black text-xl text-white">${t2.name}</span>
                         </div>
                     </div>
                     <div class="inline-flex items-center gap-2 text-xs text-gray-400 bg-dota-panel/70 px-4 py-2 rounded-xl border border-white/[0.06]">
