@@ -205,6 +205,7 @@
             <div class="dota-glass rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h1 class="font-display text-3xl sm:text-4xl font-black text-white ">Керування турніром</h1>
+                    <p id="adminStats" class="text-sm text-gray-400 mt-1.5"></p>
                 </div>
                 <button onclick="adminResetToDefaults()" class="bg-red-950/90 hover:bg-dota-red border border-dota-red/70 text-white text-xs font-bold px-4 py-3 rounded-xl transition-all flex items-center gap-2 self-start sm:self-auto shadow-lg shadow-red-950/40">
                     <i class="fa-solid fa-rotate-left"></i> Скинути все
@@ -508,6 +509,8 @@
         }
 
         function renderAdminView() {
+            const done = state.matches.filter(m => m.winnerId).length;
+            document.getElementById('adminStats').innerText = `Команд: ${state.teams.length}, зіграно матчів: ${done} з ${state.matches.length}, новин: ${state.news.length}`;
             document.getElementById('settingPrize').value = state.prizePool;
             document.getElementById('settingStream').value = state.streamUrl;
 

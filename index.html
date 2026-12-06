@@ -141,6 +141,12 @@
         ::-webkit-scrollbar-track { background:#080b11; }
         ::-webkit-scrollbar-thumb { background:#232d42; border-color:#080b11; }
         #heroMatch .dota-match-card { zoom:1.25; }
+            @keyframes heroIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+        .hero-in > * { animation: heroIn .7s cubic-bezier(.22,1,.36,1) both; }
+        .hero-in > *:nth-child(2) { animation-delay:.08s; }
+        .hero-in > *:nth-child(3) { animation-delay:.16s; }
+        .hero-in > *:nth-child(4) { animation-delay:.24s; }
+        .section-bar { box-shadow: inset 0 -1px 0 #232d42; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased selection:bg-dota-red selection:text-white">
@@ -200,8 +206,7 @@
             <section class="relative overflow-hidden border-b border-dota-border">
                 <svg aria-hidden="true" class="absolute inset-y-0 right-0 h-full w-auto opacity-[.1] pointer-events-none hidden md:block" viewBox="0 0 600 400" fill="none" stroke="#e53935" stroke-width="2"><path d="M0 40H120V100H0M0 160H120V100M120 70H300V190M0 240H120V300H0M0 360H120V300M120 330H300V190M300 190H460"/></svg>
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-24 grid lg:grid-cols-[1.35fr_1fr] gap-12 items-end">
-                    <div class="space-y-7">
-                        <p class="text-sm font-semibold text-dota-goldGlow">Всеукраїнський кіберспортивний кубок</p>
+                    <div class="space-y-7 hero-in">
                         <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.04] text-white">Spring Cup<br>Dota 2</h1>
                         <p id="heroTagline" class="max-w-xl text-base text-gray-300 leading-relaxed">8 найсильніших команд зійдуться у битві за звання чемпіона!</p>
                         <div class="flex flex-wrap gap-3 pt-1">
@@ -215,6 +220,10 @@
                     </div>
                 </div>
             </section>
+
+            <div class="border-b border-dota-border bg-dota-card/60">
+                <div id="heroTeams" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center gap-2.5 overflow-x-auto"></div>
+            </div>
 
             <!-- Quick Stats & Highlights -->
             <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
@@ -518,6 +527,7 @@
         }
 
         function renderHeroMatch() {
+            document.getElementById('heroTeams').innerHTML = state.teams.map(t => `<button onclick="showTab('teams')" class="shrink-0 flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-dota-panel border border-dota-border hover:border-dota-gold transition-colors"><img src="${safeImageUrl(t.logo)}" alt="" class="w-7 h-7 rounded-full object-cover bg-black"><span class="text-sm font-semibold text-gray-200">${t.tag}</span></button>`).join('');
             const next = state.matches.filter(m => m.status !== 'finished' && m.team1Id && m.team2Id);
             const m = next[0];
             document.getElementById('heroMatch').innerHTML = m ? createBracketCardHTML(m) : '<div class="dota-glass rounded-2xl p-6 text-sm text-gray-400">Матчі з’являться, щойно команди потраплять до сітки.</div>';
@@ -641,31 +651,25 @@
             const t2 = state.teams.find(t => t.id === m.team2Id) || { name: "Очікується", logo: "" };
             const t1Win = m.winnerId && m.winnerId === t1.id;
             const t2Win = m.winnerId && m.winnerId === t2.id;
-
-            let borderStyle = 'border-dota-border';
-            if (theme === 'gold') borderStyle = 'border-dota-gold/60 bg-gradient-to-b from-[#171923] to-[#0b0f18]';
-            if (theme === 'cyan') borderStyle = 'border-dota-red/40';
-
+            const ring = theme === 'gold' ? 'border-dota-gold/60' : 'border-dota-border';
+            const row = (t, win, score) => `
+                <div class="flex items-center justify-between gap-3 px-3 py-2 ${win ? 'bg-dota-gold/10 shadow-[inset_3px_0_0_#f59e0b]' : ''}">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        ${t.logo ? `<img src="${safeImageUrl(t.logo)}" alt="" class="w-7 h-7 object-cover rounded-md bg-black shrink-0">` : `<span class="w-7 h-7 rounded-md border border-dashed border-dota-border shrink-0"></span>`}
+                        <span class="text-sm font-semibold truncate ${win ? 'text-dota-goldGlow' : (t.logo ? 'text-white' : 'text-gray-500')}">${t.name}</span>
+                    </div>
+                    <span class="font-mono font-extrabold text-sm w-7 h-7 rounded-md flex items-center justify-center shrink-0 ${win ? 'bg-dota-gold text-dota-bg' : 'bg-dota-bg text-gray-400'}">${score}</span>
+                </div>`;
             return `
-                <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMatchModal('${m.id}')}" onclick="openMatchModal('${m.id}')" class="dota-match-card bg-[#0b0f18]/95 border ${borderStyle} rounded-2xl p-3.5 cursor-pointer relative space-y-2.5">
-                    <div class="flex justify-between items-center text-xs text-gray-400 font-mono border-b border-white/[0.06] pb-1.5">
-                        <span class="truncate">${m.round} · ${m.date}</span>
-                        <span class="text-dota-gold font-bold bg-dota-gold/10 px-1.5 py-0.5 rounded">${m.format}</span>
+                <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMatchModal('${m.id}')}" onclick="openMatchModal('${m.id}')" class="dota-match-card bg-dota-card border ${ring} rounded-2xl overflow-hidden cursor-pointer">
+                    <div class="flex justify-between items-center gap-2 px-3 py-2 text-xs bg-dota-panel/70 border-b border-dota-border">
+                        <span class="truncate font-semibold text-gray-300">${m.round}</span>
+                        <span class="text-dota-gold font-bold shrink-0">${m.format}</span>
                     </div>
-                    <div class="flex justify-between items-center py-1 px-1.5 rounded-lg ${t1Win ? 'bg-dota-gold/10' : ''}">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            ${t1.logo ? `<img src="${safeImageUrl(t1.logo)}" class="w-6 h-6 object-cover rounded-md bg-black border border-white/10 shrink-0">` : `<div class="w-6 h-6 rounded-md bg-dota-panel flex items-center justify-center text-[11px] text-gray-500 font-bold shrink-0">?</div>`}
-                            <span class="text-xs font-bold truncate ${t1Win ? 'text-dota-gold' : 'text-white'}">${t1.name}</span>
-                        </div>
-                        <span class="font-mono font-black text-xs px-2 py-0.5 rounded ${m.score1 > m.score2 ? 'bg-dota-gold/20 text-dota-gold' : 'text-gray-400'}">${m.score1}</span>
-                    </div>
-                    <div class="flex justify-between items-center py-1 px-1.5 rounded-lg border-t border-white/[0.04] ${t2Win ? 'bg-dota-gold/10' : ''}">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            ${t2.logo ? `<img src="${safeImageUrl(t2.logo)}" class="w-6 h-6 object-cover rounded-md bg-black border border-white/10 shrink-0">` : `<div class="w-6 h-6 rounded-md bg-dota-panel flex items-center justify-center text-[11px] text-gray-500 font-bold shrink-0">?</div>`}
-                            <span class="text-xs font-bold truncate ${t2Win ? 'text-dota-gold' : 'text-white'}">${t2.name}</span>
-                        </div>
-                        <span class="font-mono font-black text-xs px-2 py-0.5 rounded ${m.score2 > m.score1 ? 'bg-dota-gold/20 text-dota-gold' : 'text-gray-400'}">${m.score2}</span>
-                    </div>
+                    ${row(t1, t1Win, m.score1)}
+                    <div class="border-t border-dota-border/60"></div>
+                    ${row(t2, t2Win, m.score2)}
+                    <div class="px-3 py-1.5 text-xs text-gray-500 border-t border-dota-border"><i class="fa-regular fa-clock mr-1.5"></i>${m.date}</div>
                 </div>
             `;
         }
@@ -683,32 +687,29 @@
 
             if (!filtered.length) { container.innerHTML = '<p class="col-span-full text-center text-gray-500 text-sm py-12">Нічого не знайдено.</p>'; return; }
             container.innerHTML = filtered.map(t => `
-                <div class="dota-glass dota-card-hover rounded-3xl p-6 space-y-5 relative overflow-hidden group">
-                    <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-dota-red/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                    <div class="flex items-center justify-between border-b border-white/[0.08] pb-4">
-                        <div class="flex items-center gap-3.5 min-w-0">
-                            <img src="${safeImageUrl(t.logo)}" class="w-12 h-12 object-cover rounded-2xl border border-white/15 bg-black shadow-lg shrink-0">
-                            <div class="min-w-0">
-                                <h3 class="font-display font-extrabold text-white text-xl truncate group-hover:text-dota-redGlow transition-colors">${t.name}</h3>
-                                <span class="text-xs text-dota-gold font-mono font-bold">[${t.tag}]</span>
+                <div class="dota-glass dota-card-hover rounded-3xl overflow-hidden">
+                    <div class="p-5 flex items-center gap-4 border-b border-dota-border bg-gradient-to-br from-dota-panel to-dota-card">
+                        <img src="${safeImageUrl(t.logo)}" alt="" class="w-16 h-16 object-cover rounded-2xl border border-white/15 bg-black shrink-0">
+                        <div class="min-w-0 flex-1">
+                            <h3 class="font-display text-lg text-white truncate">${t.name}</h3>
+                            <div class="mt-2 flex items-center gap-2.5">
+                                <span class="text-xs font-bold text-dota-gold bg-dota-gold/10 border border-dota-gold/30 rounded-md px-2 py-0.5">${t.tag}</span>
+                                <span class="text-xs font-semibold text-dota-redGlow">${t.mmr}</span>
                             </div>
                         </div>
-                        <span class="text-xs bg-dota-red/15 px-3 py-1.5 rounded-xl border border-dota-red/40 text-dota-redGlow font-mono font-bold shrink-0">${t.mmr}</span>
                     </div>
-                    <div class="flex items-center justify-between text-xs bg-dota-bg/80 px-3.5 py-2.5 rounded-xl border border-white/[0.05]">
-                        <span class="text-gray-400"><i class="fa-solid fa-crown text-dota-gold mr-1.5"></i>Капітан</span>
-                        <strong class="text-white font-semibold">${t.captain}</strong>
-                    </div>
-                    <div class="space-y-2 pt-1">
-                        <div class="text-xs font-bold text-gray-500  ">Склад</div>
-                        <div class="space-y-1.5">
-                            ${t.roster.map((p, idx) => `
-                                <div class="flex items-center justify-between text-xs bg-[#090d15] hover:bg-dota-panel/80 px-3.5 py-2 rounded-xl border border-white/[0.05] transition-colors">
-                                    <span class="text-gray-100 font-medium">${p}</span>
-                                    <span class="text-dota-gold bg-dota-gold/10 border border-dota-gold/25 px-2 py-0.5 rounded-md font-mono text-xs font-bold">Pos ${idx+1}</span>
-                                </div>
-                            `).join('')}
+                    <div class="p-5 space-y-4">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-400"><i class="fa-solid fa-crown text-dota-gold mr-2"></i>Капітан</span>
+                            <strong class="text-white font-semibold">${t.captain}</strong>
                         </div>
+                        <ol class="divide-y divide-dota-border/70 border border-dota-border rounded-xl overflow-hidden">
+                            ${t.roster.map((p, idx) => `
+                                <li class="flex items-center gap-3 px-3.5 py-2 text-sm bg-dota-bg/50">
+                                    <span class="w-6 h-6 rounded-md bg-dota-panel text-dota-gold text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                                    <span class="text-gray-100">${p}</span>
+                                </li>`).join('')}
+                        </ol>
                     </div>
                 </div>
             `).join('');
