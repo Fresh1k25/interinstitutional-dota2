@@ -547,11 +547,6 @@
                         </div>
 
                         <div class="shrink-0 w-full lg:w-auto flex justify-center gap-2 flex-wrap">
-                            <select onchange="setStatus('${m.id}', this.value)" class="bg-dota-bg border ${m.status === 'live' ? 'border-dota-red text-dota-redGlow' : 'border-dota-border text-gray-300'} font-bold rounded-xl px-3.5 py-2.5 text-xs outline-none">
-                                <option value="upcoming" ${m.status === 'upcoming' ? 'selected' : ''}>Очікується</option>
-                                <option value="live" ${m.status === 'live' ? 'selected' : ''}>🔴 LIVE</option>
-                                <option value="finished" disabled ${m.status === 'finished' ? 'selected' : ''}>Завершено</option>
-                            </select>
                             <!-- Winner Select -->
                             <select onchange="adminSetWinner('${m.id}', this.value)" class="bg-dota-bg border border-dota-gold/60 text-dota-gold font-bold rounded-xl px-3.5 py-2.5 text-xs outline-none focus:ring-2 focus:ring-dota-gold/20">
                                 <option value="">-- Переможець --</option>
@@ -657,7 +652,6 @@
             showToast("Переможця встановлено", "Сітку оновлено!");
         }
 
-        function setStatus(id, v) { const m = state.matches.find(x => x.id === id); if (m) { m.status = v; saveToLocalStorage(); renderAdminView(); } }
 
         function setMatchTeam(targetId, pos, teamId) {
             const tm = state.matches.find(x => x.id === targetId);

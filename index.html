@@ -224,7 +224,7 @@
                     <div class="p-6"><div class="text-sm text-gray-400">Формат турніру</div><div class="font-display text-3xl text-white mt-1.5">Double elim</div></div>
                 </div>
 
-                <!-- Live & Upcoming Matches -->
+                <!-- Upcoming Matches -->
                 <div class="space-y-6">
                     <div class="flex items-center gap-3 border-b border-white/[0.08] pb-4">
                         <h2 class="font-display font-black text-2xl sm:text-3xl text-white  ">Далі в розкладі</h2>
@@ -326,14 +326,10 @@
                     <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-purple-500 to-transparent"></div>
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
-                            <span class="relative flex h-3.5 w-3.5">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-red-500"></span>
-                            </span>
                             <h2 class="font-display font-black text-white text-2xl  ">Офіційна трансляція</h2>
                         </div>
                         <span class="text-xs font-mono text-purple-300 bg-purple-950/50 border border-purple-500/30 px-3 py-1 rounded-full">
-                            <i class="fa-brands fa-twitch mr-1"></i> Twitch Live Player
+                            <i class="fa-brands fa-twitch mr-1"></i> Twitch
                         </span>
                     </div>
                     <div id="twitchWrapper" class="aspect-video w-full rounded-2xl bg-black border border-white/10 overflow-hidden shadow-2xl"></div>
@@ -450,6 +446,7 @@
 
         // Захист від XSS: екрануємо всі текстові поля з даних один раз при завантаженні
         function sanitizeState() {
+            state.matches.forEach(m => { if (m.status === 'live') m.status = 'upcoming'; });
             const e = escapeHTML;
             state.teams = state.teams.map(t => ({ ...t, name: e(t.name), tag: e(t.tag), mmr: e(t.mmr), captain: e(t.captain), logo: e(safeImageUrl(t.logo)), roster: (t.roster || []).map(e) }));
             state.matches = state.matches.map(m => ({ ...m, id: String(m.id).replace(/[^\w]/g, ''), round: e(m.round), date: e(m.date), format: e(m.format) }));
@@ -521,10 +518,8 @@
         }
 
         function renderHeroMatch() {
-            const live = state.matches.filter(m => m.status === 'live');
-            const next = state.matches.filter(m => m.status !== 'live' && m.status !== 'finished' && m.team1Id && m.team2Id);
-            const m = live[0] || next[0];
-            document.getElementById('heroMatchLabel').innerText = live.length ? 'Зараз у ефірі' : 'Наступний матч';
+            const next = state.matches.filter(m => m.status !== 'finished' && m.team1Id && m.team2Id);
+            const m = next[0];
             document.getElementById('heroMatch').innerHTML = m ? createBracketCardHTML(m) : '<div class="dota-glass rounded-2xl p-6 text-sm text-gray-400">Матчі з’являться, щойно команди потраплять до сітки.</div>';
         }
 
@@ -534,7 +529,7 @@
             document.getElementById('homeTeamsCount').innerText = state.teams.length;
             
             document.getElementById('heroTagline').innerText = `${state.teams.length} найсильніших команд зійдуться у битві за звання чемпіона та призовий фонд ${state.prizePool}!`;
-            const upcoming = [...state.matches.filter(m => m.status === 'live'), ...state.matches.filter(m => m.status !== 'live' && m.status !== 'finished' && m.team1Id && m.team2Id)].slice(1, 5);
+            const upcoming = [...state.matches.filter(m => m.status !== 'finished' && m.team1Id && m.team2Id)].slice(1, 5);
             document.getElementById('homeMatchesContainer').innerHTML = upcoming.length ? upcoming.map(m => createBracketCardHTML(m)).join('') : '<div class="col-span-full text-center text-sm text-gray-500 py-8 dota-glass rounded-3xl">Інших матчів у розкладі поки немає.</div>';
             const container = document.getElementById('homeNewsContainer');
             container.innerHTML = state.news.slice(0, 3).map(n => `
@@ -644,18 +639,15 @@
         function createBracketCardHTML(m, theme = 'normal') {
             const t1 = state.teams.find(t => t.id === m.team1Id) || { name: "Очікується", logo: "" };
             const t2 = state.teams.find(t => t.id === m.team2Id) || { name: "Очікується", logo: "" };
-            const isLive = m.status === 'live';
             const t1Win = m.winnerId && m.winnerId === t1.id;
             const t2Win = m.winnerId && m.winnerId === t2.id;
 
             let borderStyle = 'border-dota-border';
             if (theme === 'gold') borderStyle = 'border-dota-gold/60 bg-gradient-to-b from-[#171923] to-[#0b0f18]';
             if (theme === 'cyan') borderStyle = 'border-dota-red/40';
-            if (isLive) borderStyle = 'border-dota-red shadow-[0_0_20px_rgba(229,57,53,0.35)]';
 
             return `
                 <div role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMatchModal('${m.id}')}" onclick="openMatchModal('${m.id}')" class="dota-match-card bg-[#0b0f18]/95 border ${borderStyle} rounded-2xl p-3.5 cursor-pointer relative space-y-2.5">
-                    ${isLive ? '<span class="absolute -top-2.5 -right-2 bg-dota-red text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-lg animate-pulse">LIVE</span>' : ''}
                     <div class="flex justify-between items-center text-xs text-gray-400 font-mono border-b border-white/[0.06] pb-1.5">
                         <span class="truncate">${m.round} · ${m.date}</span>
                         <span class="text-dota-gold font-bold bg-dota-gold/10 px-1.5 py-0.5 rounded">${m.format}</span>
